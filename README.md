@@ -2,96 +2,117 @@
 
 ## Project Overview
 
-This project examines the use of deep learning models to forecast financial returns across different asset classes. It investigates whether information from multiple exchange-traded funds (ETFs) can improve return prediction and support portfolio allocation decisions.
+This project investigates the application of deep learning techniques to financial time-series forecasting across five exchange-traded funds (ETFs). It examines whether historical market information and relationships between different asset classes can improve return prediction and support portfolio allocation decisions.
 
-The analysis covers five ETFs representing equities, government bonds, gold and crude oil. Four neural network approaches are considered: Multilayer Perceptron (MLP), Convolutional Neural Network with Gramian Angular Fields (CNN-GAF), individual Long Short-Term Memory (LSTM) networks, and a multi-output LSTM.
+The analysis compares four neural network approaches: Multilayer Perceptron (MLP), Convolutional Neural Network with Gramian Angular Fields (CNN-GAF), individual Long Short-Term Memory (LSTM) networks, and a multi-output LSTM model.
 
-The study also evaluates whether model forecasts can be translated into practical portfolio strategies through an out-of-sample backtest.
+Beyond forecasting accuracy, the project evaluates whether model predictions can be translated into practical investment strategies through an out-of-sample portfolio backtest.
 
 ## Research Objectives
 
 The project seeks to:
 
-1. Examine the historical behaviour and relationships among selected ETFs.
+1. Examine the historical behaviour, return distributions and relationships among the selected ETFs.
 2. Compare the forecasting performance of different deep learning architectures.
-3. Assess whether a multi-output model benefits from information shared across assets.
-4. Evaluate the investment performance of forecast-based portfolio strategies against an equally weighted buy-and-hold benchmark.
+3. Investigate whether combining information across multiple assets improves forecasting performance.
+4. Evaluate forecast-based portfolio strategies against an equally weighted benchmark.
 
 ## Assets Covered
 
-| Ticker | Asset exposure |
-|---|---|
-| SPY | US equities |
-| TLT | Long-term US Treasury bonds |
-| SHY | Short-term US Treasury bonds |
-| GLD | Gold |
-| DBO | Crude oil |
+The analysis considers five ETFs representing different financial exposures.
+
+| Ticker | Asset | Exposure |
+|---|---|---|
+| SPY | SPDR S&P 500 ETF | US equities |
+| TLT | iShares 20+ Year Treasury Bond ETF | Long-term US government bonds |
+| SHY | iShares 1-3 Year Treasury Bond ETF | Short-term US government bonds |
+| GLD | SPDR Gold Shares | Gold |
+| DBO | Invesco DB Oil Fund | Crude oil |
 
 ## Data and Methodology
 
-Historical adjusted-price data were obtained from Yahoo Finance. The dataset covers January 2008 to December 2022, with the period from 2018 to 2022 reserved for out-of-sample evaluation.
+Historical adjusted-price data were obtained from Yahoo Finance. The analysis uses daily observations and derives log returns for the time-series modelling.
 
-The analysis includes exploratory data analysis, return transformations, correlation analysis, volatility assessment and stationarity testing.
+The project covers:
 
-A 40-trading-day input window is used to forecast returns over a 25-trading-day horizon.
+- Exploratory data analysis and descriptive statistics.
+- Return distributions, volatility and cross-asset correlations.
+- Stationarity testing.
+- Individual asset forecasting.
+- Multi-asset forecasting using a shared model.
+- Out-of-sample forecasting evaluation.
+- Portfolio construction and backtesting.
 
-### Models
+The forecasting task focuses on predicting 25-day ahead returns.
 
-- **MLP:** Establishes a feedforward neural network benchmark.
-- **CNN-GAF:** Uses Gramian Angular Field representations to capture patterns in transformed time-series data.
-- **Individual LSTM:** Models the temporal behaviour of each ETF separately.
-- **Multi-output LSTM:** Uses information from all five ETFs to generate joint return forecasts.
+## Model Architectures
 
-### Portfolio Evaluation
+Four model approaches are investigated:
 
-Forecasts are assessed using standard regression metrics, including RMSE, MAE and R².
+- **MLP:** A feedforward neural network using historical return information.
+- **CNN-GAF:** A convolutional neural network trained on Gramian Angular Field representations of financial time series.
+- **Individual LSTM:** Separate recurrent neural networks for each ETF.
+- **Multi-output LSTM:** A joint model that uses information across the five ETFs to generate multiple forecasts.
 
-The portfolio analysis compares forecast-based allocation strategies with an equally weighted buy-and-hold portfolio. Performance is examined using cumulative returns and risk measures, including maximum drawdown.
+Model performance is assessed using forecasting error measures, including Root Mean Squared Error (RMSE).
+
+## Selected Results and Visualisations
+
+### 1. Historical Prices and Volatility
+
+![ETF Prices and Volatility](results/figures/figure1_prices_volatility.png)
+
+### 2. Cross-Asset Correlation
+
+![ETF Correlation Matrix](results/figures/figure2_correlation_matrix.png)
+
+### 3. Forecasting Performance
+
+![Model RMSE Comparison](results/figures/figure3_model_rmse.png)
+
+### 4. Individual and Multi-Output LSTM Comparison
+
+![LSTM Comparison](results/figures/figure4_lstm_comparison.png)
+
+### 5. Portfolio Performance
+
+![Portfolio Performance](results/figures/figure5_portfolio_performance.png)
 
 ## Repository Structure
 
 ```text
-├── data/        Historical ETF price data
-├── notebooks/   Jupyter notebook and model implementation
-├── report/      Academic research report
-└── results/     Model evaluation and portfolio outputs
-    └── figures/ Visualisations from the analysis
+Multi-Asset-Deep-Learning-Forecasting/
+│
+├── data/
+│   ├── adjusted_prices_5etf.csv
+│   └── README.md
+│
+├── notebooks/
+│   ├── multi_asset_deep_learning_forecasting.ipynb
+│   └── README.md
+│
+├── report/
+│   └── README.md
+│
+├── results/
+│   ├── figures/
+│   │   ├── figure1_prices_volatility.png
+│   │   ├── figure2_correlation_matrix.png
+│   │   ├── figure3_model_rmse.png
+│   │   ├── figure4_lstm_comparison.png
+│   │   └── figure5_portfolio_performance.png
+│   │
+│   └── README.md
+│
+└── README.md
 ```
-
-## Tools and Libraries
-
-The project uses Python and the following principal libraries:
-
-- NumPy and Pandas
-- Matplotlib and Seaborn
-- Scikit-learn
-- TensorFlow / Keras
-- yfinance
-- Statsmodels
-- pyts
 
 ## Reproducibility
 
-The main analysis is provided in the Jupyter notebook under `notebooks/`.
+The analysis was developed using Python in Google Colab. The Jupyter notebook contains the data preparation, exploratory analysis, model development, evaluation and portfolio backtesting procedures.
 
-The notebook contains the data preparation, exploratory analysis, model development, forecasting evaluation and portfolio backtesting procedures.
+The repository is organised to make the research process, supporting data and visual outputs accessible for review and further development.
 
-Historical market data may be updated by the data provider. Re-running the analysis may therefore produce different results if the underlying data change.
+## Disclaimer
 
-## Scope and Limitations
-
-The study is based on historical observations and a defined out-of-sample testing period. Forecasting performance should not be interpreted as a guarantee of future investment returns.
-
-The results are also subject to model specification, data availability, market conditions and the assumptions used in portfolio construction.
-
-## Data Source
-
-Yahoo Finance – Historical ETF market data.
-
-## Author
-
-Canan Phiri
-
-Mathematics Educator | Researcher | Quantitative Analyst
-
-GitHub: [Cananmd-Phiry](https://github.com/Cananmd-Phiry)
+This project is an academic and quantitative research exercise. The results are based on historical market data and should not be interpreted as investment advice or a guarantee of future performance.
