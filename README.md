@@ -107,6 +107,18 @@ Multi-Asset-Deep-Learning-Forecasting/
 └── README.md
 ```
 
+## Research materials
+The accompanying research report contains the full academic discussion, methodology, figures and references. The notebook documents the data preparation, modelling and evaluation workflow.
+- [Read the full research report (PDF)](report/Deep_Learning_for_Multi_Asset_Return_Forecasting_Final.pdf)
+- [Explore the analysis notebook](notebooks/multi_asset_deep_learning_forecasting.ipynb)
+- [View the research figures](results/figures/)
+Data and references
+Daily adjusted-price data for SPY, TLT, SHY, GLD and DBO were obtained from Yahoo Finance. The analysis draws on foundational work in deep learning, recurrent neural networks and time-series imaging, including:
+- Goodfellow, I., Bengio, Y. and Courville, A. (2016). Deep Learning. MIT Press.
+- Hochreiter, S. and Schmidhuber, J. (1997). “Long Short-Term Memory.” Neural Computation, 9(8), 1735–1780.
+- LeCun, Y., Bottou, L., Bengio, Y. and Haffner, P. (1998). “Gradient-Based Learning Applied to Document Recognition.” Proceedings of the IEEE, 86(11), 2278–2324.
+- Wang, Z. and Oates, T. (2015). “Imaging Time-Series to Improve Classification and Imputation.” Proceedings of IJCAI, 3939–3944.
+- Aroussi, R. yfinance. Yahoo Finance data access library.
 ## Reproducibility
 
 The analysis was developed using Python in Google Colab. The Jupyter notebook contains the data preparation, exploratory analysis, model development, evaluation and portfolio backtesting procedures.
